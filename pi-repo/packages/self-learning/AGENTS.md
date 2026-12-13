@@ -2,7 +2,7 @@
 
 ## Purpose
 
-Unown's core transformation layer and the only locally-owned package in the vendored pi monorepo: it turns the pi coding agent into a self-learning agent via the five mechanisms — tiered memory, a self-improving harness, routing, AutoDreaming + skill acquisition, and hooks — plus the `unown` terminal agent (CLI + TUI + session tools) and the detached engine (REST+SSE on :3030). ~147 source files; the largest single file is `tools.ts` (the "unown-tools" extension).
+Unown's core transformation layer and the only locally-owned package in the vendored pi monorepo: it turns the pi coding agent into a self-learning agent via the five mechanisms — tiered memory, a self-improving harness, routing, AutoDreaming + skill acquisition, and hooks — plus the `unown` terminal agent (CLI + TUI + session tools) and the detached engine (REST+SSE on :3030). ~257 source files; the largest single file is `tools.ts` (the "unown-tools" extension).
 
 ## Ownership
 
@@ -72,7 +72,7 @@ Unown's core transformation layer and the only locally-owned package in the vend
 
 ## Verification
 
-- `bun test test/` from this package root — the engine unit suite (172 test files; order-independent via the `test/_env.ts` preload that redirects DB/data to a scratch tmpdir, points the bridge at a dead port, isolates `UNOWN_HOME`).
+- `bun test test/` from this package root — the engine unit suite (273 test files; order-independent via the `test/_env.ts` preload that redirects DB/data to a scratch tmpdir, points the bridge at a dead port, isolates `UNOWN_HOME`).
 - `PI_TEST_SCOPE=integration bun test test/integration/` — the integration suite (real server + mock bridge).
 - Live gates: `UNOWN_MEMORY_LIVE=1 bun test test/memory-live.test.ts`; `UNOWN_MEMORY_POISON=1 bun test test/memory-poison.test.ts`; `UNOWN_BROWSER_LIVE=1` for the browser lanes.
 - Version consistency: `bun bin/unown --version` === root `package.json` version (CI asserts it).

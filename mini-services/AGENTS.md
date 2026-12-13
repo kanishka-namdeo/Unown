@@ -13,7 +13,7 @@ The background service boot wrappers: `agent-service` (the self-learning engine'
 ## Local Contracts
 
 - Each service has a `package.json` with `dev: bun --hot index.ts`; `scripts/start.ts` discovers and detaches them, keeping pidfiles and logs in `.run/` (bridge.pid/engine.pid/bridge.log/engine.log, usage-log.jsonl).
-- `agent-service/index.ts` is 20 lines: it calls `startServer(PI_AGENT_PORT ?? 3030)` from the self-learning package. If `startServer` returns null (single-instance lock lost), it exits 0 — "already running" is healthy for a supervisor. Fatal errors exit 1.
+- `agent-service/index.ts` is 19 lines: it calls `startServer(PI_AGENT_PORT ?? 3030)` from the self-learning package. If `startServer` returns null (single-instance lock lost), it exits 0 — "already running" is healthy for a supervisor. Fatal errors exit 1.
 - Config delivery: the root `.env` is the single config source, delivered two ways — `scripts/start.ts` parses it and exports vars to spawned children, and `scripts/install.ts` symlinks each service's `.env` to the root one. Config changes happen in the root `.env` only.
 - Production runs WITHOUT `--hot` (hot reload can detach in-flight engine cycles from the router mutex); `--hot` is the dev lane only.
 - The engine is single-tenant by design (busy-mutex); scale by running more engine instances against separate `PI_SELFLEARNING_DATA` / `PI_SELFLEARNING_DB`.

@@ -9,6 +9,12 @@ otherwise specified; the release tag must always equal package.json's version.
 
 Repo conventions: measured claims cite their receipts (`docs/testing-strategy.md`, `benchmarks/memory-eval/*/RESULTS.md`). Changes to agent behavior — prompts, default models, routing, guard rules, hooks, memory injection — are filed under **Agent Behavior**; the policy lives in [docs/BEHAVIOR.md](docs/BEHAVIOR.md).
 
+## [Unreleased]
+
+### Changed
+
+- **docs: the accuracy pass - README, the product overview and the DOX chain re-checked against the sources** - every current-state claim that had drifted is corrected at its surface: the README's routing row now names all nine router jobs (`watch-scan` was missing), the architecture diagram and both mission-control lists say **15** dashboard screens (Processes / Tools / Delegation were missing), the sandbox wording is per-OS (bubblewrap on Linux, seatbelt on macOS, the path jail on native Windows) instead of bubblewrap-only, the tiered-memory row lists the seven attribution literals actually in use (`seed` / `harness` / `mem0` / `autodream` / `autodream-hoist` / `manual` / `rollback`), the subagents row names the 20 built-ins, the seed suite is the six real task ids, note delivery's auto-start is stated as taxonomy-gated (only a refused port spawns), and the engine line lists its full subcommand set. `unown-overview.md` re-stamped at v0.0.71 (commit `1183225c`, 2026-12-13) with its benchmark-directory census (42 directories, 31 carrying a README/RESULTS at the root) and repo-stat snapshot (1,303 commits, v0.0.71, 0 open issues, 13 open Dependabot PRs) refreshed; the self-learning engine's AGENTS.md file counts refreshed (257 source files, 273 unit test files) and the mini-services wrapper's line count corrected (19). Gates: `check:docs`, `check:changelog`, `check:blog`, `check:benchmarks`, `check:claims`, the instruction-chars scan and the README mermaid byte-identity gate all green.
+
 ## [0.0.71] - 2026-11-17
 
 ### Changed
